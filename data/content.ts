@@ -1,7 +1,7 @@
 ﻿// All site content lives here. Edit this file to update the portfolio.
 
 // Change this to your real domain once it is live.
-export const siteUrl = "https://portfolio-teal-zeta-39q6eualbp.vercel.app";
+export const siteUrl = "https://abhinav-jha-dev.vercel.app";
 
 export const profile = {
   name: "Abhinav Jha",
