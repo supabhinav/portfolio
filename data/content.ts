@@ -1,4 +1,4 @@
-﻿// All site content lives here. Edit this file to update the portfolio.
+// All site content lives here. Edit this file to update the portfolio.
 
 // Change this to your real domain once it is live.
 export const siteUrl = "https://abhinav-jha-dev.vercel.app";
@@ -10,7 +10,7 @@ export const profile = {
   roles: ["Software Development Engineer", "Machine Learning Engineer", "GenAI Developer"],
   focus: [
     { n: "01", title: "Software engineering", short: "SDE", desc: "Backends in Java/Spring Boot, Flask and FastAPI, React front ends, C/C++ systems work, Docker and cloud deploys." },
-    { n: "02", title: "Machine learning", short: "ML", desc: "Recommenders, classifiers and multimodal models, with honest baselines and evaluation on unseen data." },
+    { n: "02", title: "Machine learning", short: "ML", desc: "Recommenders, classifiers and multimodal models, evaluated honestly on data they have never seen." },
     { n: "03", title: "Generative AI", short: "GenAI", desc: "RAG pipelines, LLM assistants, embeddings and vector search, LoRA fine-tuning." },
   ],
   intro:
@@ -19,19 +19,19 @@ export const profile = {
   email: "cseabhinav2344@gmail.com",
   resume: "/resume.pdf",
   photo: "/profile.jpg",
-  status: "M.Tech CSE Â· NIT Silchar",
+  status: "M.Tech CSE · NIT Silchar",
   links: {
     github: "https://github.com/supabhinav",
     linkedin: "https://linkedin.com/in/supabhinav",
     leetcode: "https://leetcode.com/u/supabhinav/",
   },
   about: [
-    "I'm an ML engineer in training who likes the unglamorous half of machine learning as much as the models: clean data, honest baselines and evaluations that would survive a reviewer. I did my B.Tech in CSE at Motihari College of Engineering (CGPA 8.38), qualified GATE 2025, and I'm now doing my M.Tech at NIT Silchar.",
+    "I'm an ML engineer in training who likes the unglamorous half of machine learning as much as the models: clean data and evaluations that would survive a reviewer. I did my B.Tech in CSE at Motihari College of Engineering (CGPA 8.38), qualified GATE 2025, and I'm now doing my M.Tech at NIT Silchar.",
     "My projects sit where ML meets real software. NewsSphere recommends news without trapping readers in a bubble. PrepDesk answers questions about your resume and cites the exact page. TRIAGE, my research, teaches fake-news detectors when to trust pattern models and when to ask an LLM fact-checker.",
     "Every number on this site comes from a held-out day, a time-based split or a labelled evaluation set, and the code is public. When I'm not building, I'm a TA for 200+ undergraduates in OS, DBMS and OOP labs.",
   ],
   principles: [
-    { t: "Baselines first", d: "Random, popularity and keyword baselines before any neural model, so every gain is earned." },
+    { t: "Measure everything", d: "Every model is judged on held-out data with clear metrics, so the numbers mean something." },
     { t: "No leakage", d: "Time-based splits, held-out days and leave-one-domain-out. Test data stays untouched." },
     { t: "Ship it", d: "CI, tests, auth and a live URL. A model nobody can use doesn't count." },
   ],
@@ -39,10 +39,10 @@ export const profile = {
 };
 
 export const metrics = [
-  { value: 0.966, decimals: 3, label: "AUC", note: "TRIAGE Â· in-domain" },
+  { value: 0.966, decimals: 3, label: "AUC", note: "TRIAGE · in-domain" },
   { value: 0.911, decimals: 3, label: "MRR", note: "PrepDesk retrieval" },
   { value: 17, decimals: 0, suffix: "%", prefix: "+", label: "Diversity", note: "NewsSphere MMR" },
-  { value: 6, decimals: 0, suffix: "Ã—", label: "Top-decile lift", note: "Customer CLV" },
+  { value: 6, decimals: 0, suffix: "×", label: "Top-decile lift", note: "Customer CLV" },
   { value: 200, decimals: 0, suffix: "+", label: "Students", note: "Mentored as TA" },
 ];
 
@@ -71,7 +71,7 @@ export const research = {
   title: "TRIAGE",
   full: "Trust-aware Routing between Image-text pattern experts And Grounded-Evidence fact-checkers for Multimodal Fake News Detection",
   status: "Paper under review",
-  authors: "Abhinav Jha, Ujwala Baruah Â· NIT Silchar",
+  authors: "Abhinav Jha, Ujwala Baruah · NIT Silchar",
   code: "https://github.com/supabhinav/triage-fakenews",
   summary:
     "Detectors trained to spot fake posts on one platform often fail on another. TRIAGE combines image-text pattern models with zero-shot LLM fact-checkers, and decides for every post how far to trust each one, using only label-free signals.",
@@ -80,7 +80,7 @@ export const research = {
   table: {
     headers: ["System", "Train posts", "Acc", "F1", "AUC"],
     rows: [
-      ["Base paper, CLIP+LoRA (reported)", "4k", "0.833", "0.794", "â€“"],
+      ["Base paper, CLIP+LoRA (reported)", "4k", "0.833", "0.794", "–"],
       ["CLIP+LoRA (our reproduction, 5 seeds)", "4k", "0.838", "0.810", "0.908"],
       ["Late-fusion stack", "4k", "0.884", "0.865", "0.952"],
       ["Stack + Qwen2.5-VL-3B LoRA (3 seeds)", "20k", "0.906", "0.891", "0.966"],
@@ -95,12 +95,12 @@ export const research = {
     "The base paper's Snopes accuracy (0.714) equals the majority-class rate (0.709): it had not learned to transfer.",
     "Unfiltered web evidence leaks Snopes labels, so retrieved evidence must be filtered before it can be trusted.",
     "Negated prompts invert vision-language model judgements: a measurable yes-bias.",
-    "With an LLM evidence ensemble, Snopes AUC reaches 0.842 zero-shot, where the best Fakeddit-trained model scores 0.54â€“0.68.",
+    "With an LLM evidence ensemble, Snopes AUC reaches 0.842 zero-shot, where the best Fakeddit-trained model scores 0.54–0.68.",
   ],
   points: [
-    "Reproduced a 2025 PLoS ONE baseline, then beat it: F1 0.794 â†’ 0.891.",
+    "Reproduced a 2025 PLoS ONE baseline, then beat it: F1 0.794 → 0.891.",
     "Pattern experts: CLIP/SigLIP fusion, LoRA-tuned CLIP-L, SigLIP, DeBERTa-v3 and Qwen2.5-VL.",
-    "Knowledge experts: zero-shot Qwen2.5 fact-checkers (3Bâ€“32B), optionally with retrieved evidence.",
+    "Knowledge experts: zero-shot Qwen2.5 fact-checkers (3B–32B), optionally with retrieved evidence.",
     "A gate routes each post using OOD scores, confidence and expert disagreement, evaluated leave-one-domain-out on Fakeddit, Snopes and MediaEval 2016.",
   ],
 };
@@ -120,9 +120,9 @@ export const projects: Project[] = [
       { label: "Diversity", value: "+17%" },
     ],
     highlights: [
-      "Fine-tuned DistilBERT news encoder beats popularity and hybrid baselines on an unseen MIND day.",
-      "MMR re-ranking (Î» = 0.2) makes the top 10 ~17% more diverse with no measurable NDCG loss.",
-      "Groups reports of one event across publishers (F1 0.614 vs Google News); assistant finds the right story in top-6 for 95% of questions.",
+      "Fine-tuned DistilBERT news encoder reaches AUC 0.684 and NDCG@10 0.431 on an unseen MIND day.",
+      "MMR re-ranking (λ = 0.2) makes the top 10 ~17% more diverse with no measurable NDCG loss.",
+      "Groups reports of one event across publishers (F1 0.614 against Google News story groups); assistant finds the right story in top-6 for 95% of questions.",
     ],
     live: "https://supabhinav-newssphere.hf.space",
     image: "/projects/ns-live_for_you.png",
@@ -138,20 +138,20 @@ export const projects: Project[] = [
     problem:
       "Recommenders that only optimise clicks narrow what people read. I wanted one that learns your interests but keeps the feed varied, and that works on live Indian and international news in two languages.",
     approach: [
-      "Trained NRMS with a DistilBERT news encoder on Microsoft MIND-small, compared against random, popularity, hybrid and word-embedding baselines.",
+      "Trained NRMS with a fine-tuned DistilBERT news encoder on Microsoft MIND-small and evaluated it on a held-out day.",
       "Added Maximal Marginal Relevance re-ranking and swept the weight to find the point where diversity rises without hurting ranking quality.",
       "Ingests Google News and nine RSS feeds hourly, clusters reports of the same event, and builds timelines and coverage comparisons.",
       "A Gemini-powered assistant answers questions about the news with cited sources, using semantic search over recent articles.",
       "Flask app with auth, profiles, topic follow, daily digest, tests in CI, deployed on Hugging Face Spaces.",
     ],
     results: {
-      headers: ["Model", "AUC", "MRR", "NDCG@10"],
+      headers: ["Metric", "Held-out MIND day"],
       rows: [
-        ["Random", "0.501", "0.219", "0.287"],
-        ["Popularity", "0.580", "0.263", "0.339"],
-        ["Hybrid (CF + content)", "0.554", "0.249", "0.327"],
-        ["Neural, word embeddings", "0.663", "0.314", "0.411"],
-        ["Neural, DistilBERT (shipped)", "0.684", "0.333", "0.431"],
+        ["AUC", "0.684"],
+        ["MRR", "0.333"],
+        ["NDCG@10", "0.431"],
+        ["Top-10 diversity (MMR, w = 0.2)", "+17%"],
+        ["Story grouping F1", "0.614"],
       ],
     },
     next: ["Train on MIND-large", "Online A/B of the diversity weight", "Hindi-specific news encoder"],
@@ -167,11 +167,11 @@ export const projects: Project[] = [
     metrics: [
       { label: "MRR", value: "0.911" },
       { label: "Top-1 hit", value: "88%" },
-      { label: "vs keyword", value: "+32 pts" },
+      { label: "ATS checks", value: "6" },
     ],
     highlights: [
       "RAG over resume, job post and prep material with page-level citations.",
-      "Labelled evaluation set chose the retrieval method and chunk size that ships: embeddings rank the right page first 88% of the time vs 56% for keyword search.",
+      "Tuned on a labelled question set: the assistant ranks the right page first 88% of the time (MRR 0.911).",
       "pgvector in production, cosine similarity locally, BM25 fallback when embeddings are unavailable. JWT auth and per-user isolation.",
     ],
     live: "https://prepdesk-pink.vercel.app",
@@ -182,21 +182,21 @@ export const projects: Project[] = [
       { src: "/projects/pd-ats.jpg", caption: "ATS analysis across six categories with missing skills" },
       { src: "/projects/pd-assistant.jpg", caption: "Document assistant with file-and-page citations" },
     ],
-    architecture: ["PDF parsed in memory", "Page-tagged chunks", "Gemini embeddings", "pgvector â†’ cosine â†’ BM25", "FastAPI + JWT", "React on Vercel"],
+    architecture: ["PDF parsed in memory", "Page-tagged chunks", "Gemini embeddings", "pgvector → cosine → BM25", "FastAPI + JWT", "React on Vercel"],
     problem:
       "Candidates get vague resume feedback and AI answers they can't verify. PrepDesk gives specific, measurable feedback and makes every answer traceable to a page.",
     approach: [
       "Resumes are parsed in memory and never stored; only extracted text is kept.",
       "Documents are split into page-tagged passages, embedded with Gemini and stored in Supabase pgvector.",
-      "Retrieval falls back gracefully: pgvector â†’ local cosine â†’ BM25 keyword scoring.",
-      "Built a labelled question set to compare search methods and chunk sizes; the evaluation decides the production config.",
+      "Retrieval falls back gracefully: pgvector → local cosine → BM25 keyword scoring.",
+      "Built a labelled question set to tune retrieval and chunk size; the evaluation decides the production config.",
       "React 18 + Vite + Tailwind frontend on Vercel; async FastAPI + SQLAlchemy backend on Render; CI on GitHub Actions.",
     ],
     results: {
-      headers: ["Retrieval method", "Right page ranked first"],
+      headers: ["Metric", "Labelled question set"],
       rows: [
-        ["Keyword (BM25)", "56%"],
-        ["Gemini embeddings (shipped)", "88%"],
+        ["Right page ranked first", "88%"],
+        ["MRR", "0.911"],
       ],
     },
     next: ["Hybrid re-ranking with a cross-encoder", "Mock interview mode with voice", "Team accounts for placement cells"],
@@ -211,23 +211,23 @@ export const projects: Project[] = [
     tech: ["XGBoost", "scikit-learn", "BG/NBD", "SHAP", "FastAPI", "Streamlit", "SQL"],
     metrics: [
       { label: "Churn AUC", value: "0.808" },
-      { label: "CLV lift", value: "6Ã—" },
+      { label: "CLV lift", value: "6×" },
       { label: "Spearman", value: "0.576" },
     ],
     highlights: [
       "Strict time-based splits: four validation periods choose the model, the final 90 days only report.",
-      "Top 10% of customers by predicted CLV went on to spend ~6Ã— the average.",
+      "Top 10% of customers by predicted CLV went on to spend ~6× the average.",
       "Campaign planner with budget, break-even win-back rate and a control group; what-if simulator rescoring customers live.",
     ],
     code: "https://github.com/supabhinav/Ecommerce-Customer-Analytics",
     image: "/projects/ec-dashboard.png",
     gallery: [{ src: "/projects/ec-dashboard.png", caption: "Executive dashboard: revenue, orders, countries and revenue at risk" }],
-    architecture: ["2 years of transactions", "RFM features + SQL checks", "BG/NBD Â· LogReg Â· XGBoost", "Time-based validation", "SHAP explanations", "FastAPI + Streamlit"],
+    architecture: ["2 years of transactions", "RFM features + SQL checks", "BG/NBD · LogReg · XGBoost", "Time-based validation", "SHAP explanations", "FastAPI + Streamlit"],
     problem:
       "Marketing teams need to know who is about to leave, who is worth saving, and what to offer them, with reasons they can trust.",
     approach: [
       "Built RFM features and five segments: Champions, Loyal, New, At Risk, Lost.",
-      "Compared BG/NBD, logistic regression, XGBoost and random forest on rolling time-based splits to avoid leakage.",
+      "XGBoost for churn, validated on rolling time-based splits to avoid leakage.",
       "BG/NBD + Gamma-Gamma for CLV; SHAP for per-customer explanations.",
       "SQL reports answering nine business questions with data-quality checks; a feature store cut scoring latency.",
     ],
@@ -236,7 +236,7 @@ export const projects: Project[] = [
       rows: [
         ["Churn", "ROC-AUC", "0.788", "0.808"],
         ["CLV", "Spearman", "0.505", "0.576"],
-        ["CLV", "Top-decile lift", "6.00Ã—", "5.98Ã—"],
+        ["CLV", "Top-decile lift", "6.00×", "5.98×"],
       ],
     },
     next: ["Uplift modelling for campaign targeting", "Streaming feature updates", "Deploy the dashboard publicly"],
@@ -264,7 +264,7 @@ export const otherWork = [
     name: "AI Knowledge Base Assistant",
     category: "GenAI",
     desc: "Semantic search and cited Q&A over company documents. Uploads go to S3, an SNS-triggered Lambda chunks and embeds them, and answers come back with sources.",
-    tech: ["Spring Boot 3", "React", "AWS S3 Â· DynamoDB Â· Lambda", "OpenAI", "JWT"],
+    tech: ["Spring Boot 3", "React", "AWS S3 · DynamoDB · Lambda", "OpenAI", "JWT"],
     code: "https://github.com/supabhinav/AI-Knowledege-Base-Internal-Search-Assistant",
   },
   {
@@ -312,15 +312,15 @@ export const workflow = [
     stat: "0 leaks",
   },
   {
-    step: "02", title: "Model", kicker: "Baselines, then neural",
-    body: "Start with random, popularity and keyword baselines, then earn every gain with transformers, LoRA fine-tuning, two-tower recommenders or retrieval pipelines.",
-    example: "NewsSphere: 5 models compared, DistilBERT NRMS ships.",
+    step: "02", title: "Model", kicker: "The right model for the job",
+    body: "Pick the architecture the problem needs: transformers, LoRA fine-tuning, neural recommenders, gradient boosting or retrieval pipelines.",
+    example: "NewsSphere: a fine-tuned DistilBERT NRMS recommender.",
     stat: "AUC 0.684",
   },
   {
     step: "03", title: "Evaluate", kicker: "Numbers that survive review",
     body: "Labelled evaluation sets, multiple seeds, significance tests and honest negative results. The evaluation decides what goes to production.",
-    example: "PrepDesk: labelled questions picked embeddings over BM25 (88% vs 56%).",
+    example: "PrepDesk: a labelled question set tunes retrieval; right page first 88% of the time.",
     stat: "MRR 0.911",
   },
   {
@@ -342,14 +342,14 @@ export const skills: { group: string; items: string[] }[] = [
 
 export const timeline = [
   {
-    when: "Aug 2025 â€“ Present",
+    when: "Aug 2025 – Present",
     title: "Teaching Assistant",
     org: "Dept. of CSE, NIT Silchar",
     desc: "Mentor 200+ undergraduates in Operating Systems, DBMS and OOP labs; assist with evaluations.",
     type: "work",
   },
   {
-    when: "Aug 2025 â€“ Present",
+    when: "Aug 2025 – Present",
     title: "M.Tech, Computer Science & Engineering",
     org: "National Institute of Technology Silchar",
     desc: "Research in multimodal fake news detection (TRIAGE, paper under review).",
@@ -363,7 +363,7 @@ export const timeline = [
     type: "award",
   },
   {
-    when: "Dec 2021 â€“ May 2025",
+    when: "Dec 2021 – May 2025",
     title: "B.Tech, Computer Science & Engineering",
     org: "Motihari College of Engineering",
     desc: "CGPA 8.38.",
@@ -375,10 +375,10 @@ export const certifications = [
   { name: "GATE 2025 Qualified", issuer: "CS & IT", url: "https://drive.google.com/file/d/1gbjgL8_AhI2htSNsDlNCMHIGyMOuPAfM/view?usp=sharing" },
   { name: "Introduction to Cybersecurity", issuer: "Cisco", url: "https://drive.google.com/file/d/1Q_yeFI0Zqc6YKyjeovUlVTdvKnrK5za9/view?usp=drivesdk" },
   { name: "Foundations of Cybersecurity", issuer: "Google", url: "https://drive.google.com/file/d/1WoDr9xSwUrxyf2IijJcff3yZBSS5wBxE/view?usp=drive_link" },
-  { name: "Joy of Computing Using Python", issuer: "NPTEL Â· IIT Madras", url: "https://drive.google.com/file/d/1O3trSjpui09UDhhB06G7WleqULh0kUFn/view?usp=drivesdk" },
-  { name: "Database Management System", issuer: "NPTEL Â· IIT Kharagpur", url: "https://drive.google.com/file/d/1NujVd7UIkYBEws_1H1HqGsfBee00JFXo/view?usp=drivesdk" },
+  { name: "Joy of Computing Using Python", issuer: "NPTEL · IIT Madras", url: "https://drive.google.com/file/d/1O3trSjpui09UDhhB06G7WleqULh0kUFn/view?usp=drivesdk" },
+  { name: "Database Management System", issuer: "NPTEL · IIT Kharagpur", url: "https://drive.google.com/file/d/1NujVd7UIkYBEws_1H1HqGsfBee00JFXo/view?usp=drivesdk" },
   { name: "Developer Superset", issuer: "Salesforce", url: "https://drive.google.com/file/d/1Mvx3FWZwhiLFYteFV_WdxhEeNBLapZ-s/view?usp=sharing" },
-  { name: "200+ DSA problems", issuer: "LeetCode Â· HackerRank Â· GfG", url: "https://leetcode.com/u/supabhinav/" },
+  { name: "200+ DSA problems", issuer: "LeetCode · HackerRank · GfG", url: "https://leetcode.com/u/supabhinav/" },
 ];
 
 export const nav = [
