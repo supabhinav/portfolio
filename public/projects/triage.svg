@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="TRIAGE sends each post through a router that weighs image-text models against LLM fact-checkers. Mean AUC rises from 0.753 to 0.812.">
+  <rect width="800" height="500" fill="#231f45"/>
+  <g fill="none" stroke="#a5b4fc" stroke-width="3">
+    <path d="M190 190H250M430 165 500 115M430 215 500 265"/>
+  </g>
+  <g fill="#a5b4fc"><path d="M250 190l-14-8v16zM500 115l-16 2 9 13zM500 265l-16-2 9-13z"/></g>
+  <g fill="#3a3475" stroke="#a5b4fc" stroke-width="2">
+    <rect x="40" y="145" width="150" height="90" rx="10"/>
+    <rect x="500" y="65" width="260" height="100" rx="10"/><rect x="500" y="215" width="260" height="100" rx="10"/>
+  </g>
+  <rect x="250" y="135" width="180" height="110" rx="10" fill="#f5b54a"/>
+  <g font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#fff">
+    <text x="115" y="184" font-size="26" font-weight="600">Post</text><text x="115" y="213" font-size="19" fill="#d5d3f5">image + text</text>
+    <g fill="#13243a"><text x="340" y="184" font-size="28" font-weight="700">Router</text><text x="340" y="215" font-size="19">who to trust?</text></g>
+    <text x="630" y="110" font-size="25" font-weight="600">Image-text models</text><text x="630" y="141" font-size="19" fill="#d5d3f5">learned patterns</text>
+    <text x="630" y="260" font-size="25" font-weight="600">LLM fact-checkers</text><text x="630" y="291" font-size="19" fill="#d5d3f5">check the claim</text>
+    <text x="400" y="400" font-size="46" font-weight="700">0.753 → 0.812</text>
+    <text x="400" y="440" font-size="22" fill="#d5d3f5">mean AUC, each dataset held out in turn</text>
+  </g>
+</svg>
