@@ -1,7 +1,7 @@
-// All site content lives here. Edit this file to update the portfolio.
+﻿// All site content lives here. Edit this file to update the portfolio.
 
 // Change this to your real domain once it is live.
-export const siteUrl = "https://abhinavjha.dev";
+export const siteUrl = "https://portfolio-teal-zeta-39q6eualbp.vercel.app";
 
 export const profile = {
   name: "Abhinav Jha",
@@ -19,7 +19,7 @@ export const profile = {
   email: "cseabhinav2344@gmail.com",
   resume: "/resume.pdf",
   photo: "/profile.jpg",
-  status: "M.Tech CSE · NIT Silchar",
+  status: "M.Tech CSE Â· NIT Silchar",
   links: {
     github: "https://github.com/supabhinav",
     linkedin: "https://linkedin.com/in/supabhinav",
@@ -39,10 +39,10 @@ export const profile = {
 };
 
 export const metrics = [
-  { value: 0.966, decimals: 3, label: "AUC", note: "TRIAGE · in-domain" },
+  { value: 0.966, decimals: 3, label: "AUC", note: "TRIAGE Â· in-domain" },
   { value: 0.911, decimals: 3, label: "MRR", note: "PrepDesk retrieval" },
   { value: 17, decimals: 0, suffix: "%", prefix: "+", label: "Diversity", note: "NewsSphere MMR" },
-  { value: 6, decimals: 0, suffix: "×", label: "Top-decile lift", note: "Customer CLV" },
+  { value: 6, decimals: 0, suffix: "Ã—", label: "Top-decile lift", note: "Customer CLV" },
   { value: 200, decimals: 0, suffix: "+", label: "Students", note: "Mentored as TA" },
 ];
 
@@ -71,7 +71,7 @@ export const research = {
   title: "TRIAGE",
   full: "Trust-aware Routing between Image-text pattern experts And Grounded-Evidence fact-checkers for Multimodal Fake News Detection",
   status: "Paper under review",
-  authors: "Abhinav Jha, Ujwala Baruah · NIT Silchar",
+  authors: "Abhinav Jha, Ujwala Baruah Â· NIT Silchar",
   code: "https://github.com/supabhinav/triage-fakenews",
   summary:
     "Detectors trained to spot fake posts on one platform often fail on another. TRIAGE combines image-text pattern models with zero-shot LLM fact-checkers, and decides for every post how far to trust each one, using only label-free signals.",
@@ -80,7 +80,7 @@ export const research = {
   table: {
     headers: ["System", "Train posts", "Acc", "F1", "AUC"],
     rows: [
-      ["Base paper, CLIP+LoRA (reported)", "4k", "0.833", "0.794", "–"],
+      ["Base paper, CLIP+LoRA (reported)", "4k", "0.833", "0.794", "â€“"],
       ["CLIP+LoRA (our reproduction, 5 seeds)", "4k", "0.838", "0.810", "0.908"],
       ["Late-fusion stack", "4k", "0.884", "0.865", "0.952"],
       ["Stack + Qwen2.5-VL-3B LoRA (3 seeds)", "20k", "0.906", "0.891", "0.966"],
@@ -95,12 +95,12 @@ export const research = {
     "The base paper's Snopes accuracy (0.714) equals the majority-class rate (0.709): it had not learned to transfer.",
     "Unfiltered web evidence leaks Snopes labels, so retrieved evidence must be filtered before it can be trusted.",
     "Negated prompts invert vision-language model judgements: a measurable yes-bias.",
-    "With an LLM evidence ensemble, Snopes AUC reaches 0.842 zero-shot, where the best Fakeddit-trained model scores 0.54–0.68.",
+    "With an LLM evidence ensemble, Snopes AUC reaches 0.842 zero-shot, where the best Fakeddit-trained model scores 0.54â€“0.68.",
   ],
   points: [
-    "Reproduced a 2025 PLoS ONE baseline, then beat it: F1 0.794 → 0.891.",
+    "Reproduced a 2025 PLoS ONE baseline, then beat it: F1 0.794 â†’ 0.891.",
     "Pattern experts: CLIP/SigLIP fusion, LoRA-tuned CLIP-L, SigLIP, DeBERTa-v3 and Qwen2.5-VL.",
-    "Knowledge experts: zero-shot Qwen2.5 fact-checkers (3B–32B), optionally with retrieved evidence.",
+    "Knowledge experts: zero-shot Qwen2.5 fact-checkers (3Bâ€“32B), optionally with retrieved evidence.",
     "A gate routes each post using OOD scores, confidence and expert disagreement, evaluated leave-one-domain-out on Fakeddit, Snopes and MediaEval 2016.",
   ],
 };
@@ -121,7 +121,7 @@ export const projects: Project[] = [
     ],
     highlights: [
       "Fine-tuned DistilBERT news encoder beats popularity and hybrid baselines on an unseen MIND day.",
-      "MMR re-ranking (λ = 0.2) makes the top 10 ~17% more diverse with no measurable NDCG loss.",
+      "MMR re-ranking (Î» = 0.2) makes the top 10 ~17% more diverse with no measurable NDCG loss.",
       "Groups reports of one event across publishers (F1 0.614 vs Google News); assistant finds the right story in top-6 for 95% of questions.",
     ],
     live: "https://supabhinav-newssphere.hf.space",
@@ -182,13 +182,13 @@ export const projects: Project[] = [
       { src: "/projects/pd-ats.jpg", caption: "ATS analysis across six categories with missing skills" },
       { src: "/projects/pd-assistant.jpg", caption: "Document assistant with file-and-page citations" },
     ],
-    architecture: ["PDF parsed in memory", "Page-tagged chunks", "Gemini embeddings", "pgvector → cosine → BM25", "FastAPI + JWT", "React on Vercel"],
+    architecture: ["PDF parsed in memory", "Page-tagged chunks", "Gemini embeddings", "pgvector â†’ cosine â†’ BM25", "FastAPI + JWT", "React on Vercel"],
     problem:
       "Candidates get vague resume feedback and AI answers they can't verify. PrepDesk gives specific, measurable feedback and makes every answer traceable to a page.",
     approach: [
       "Resumes are parsed in memory and never stored; only extracted text is kept.",
       "Documents are split into page-tagged passages, embedded with Gemini and stored in Supabase pgvector.",
-      "Retrieval falls back gracefully: pgvector → local cosine → BM25 keyword scoring.",
+      "Retrieval falls back gracefully: pgvector â†’ local cosine â†’ BM25 keyword scoring.",
       "Built a labelled question set to compare search methods and chunk sizes; the evaluation decides the production config.",
       "React 18 + Vite + Tailwind frontend on Vercel; async FastAPI + SQLAlchemy backend on Render; CI on GitHub Actions.",
     ],
@@ -211,18 +211,18 @@ export const projects: Project[] = [
     tech: ["XGBoost", "scikit-learn", "BG/NBD", "SHAP", "FastAPI", "Streamlit", "SQL"],
     metrics: [
       { label: "Churn AUC", value: "0.808" },
-      { label: "CLV lift", value: "6×" },
+      { label: "CLV lift", value: "6Ã—" },
       { label: "Spearman", value: "0.576" },
     ],
     highlights: [
       "Strict time-based splits: four validation periods choose the model, the final 90 days only report.",
-      "Top 10% of customers by predicted CLV went on to spend ~6× the average.",
+      "Top 10% of customers by predicted CLV went on to spend ~6Ã— the average.",
       "Campaign planner with budget, break-even win-back rate and a control group; what-if simulator rescoring customers live.",
     ],
     code: "https://github.com/supabhinav/Ecommerce-Customer-Analytics",
     image: "/projects/ec-dashboard.png",
     gallery: [{ src: "/projects/ec-dashboard.png", caption: "Executive dashboard: revenue, orders, countries and revenue at risk" }],
-    architecture: ["2 years of transactions", "RFM features + SQL checks", "BG/NBD · LogReg · XGBoost", "Time-based validation", "SHAP explanations", "FastAPI + Streamlit"],
+    architecture: ["2 years of transactions", "RFM features + SQL checks", "BG/NBD Â· LogReg Â· XGBoost", "Time-based validation", "SHAP explanations", "FastAPI + Streamlit"],
     problem:
       "Marketing teams need to know who is about to leave, who is worth saving, and what to offer them, with reasons they can trust.",
     approach: [
@@ -236,7 +236,7 @@ export const projects: Project[] = [
       rows: [
         ["Churn", "ROC-AUC", "0.788", "0.808"],
         ["CLV", "Spearman", "0.505", "0.576"],
-        ["CLV", "Top-decile lift", "6.00×", "5.98×"],
+        ["CLV", "Top-decile lift", "6.00Ã—", "5.98Ã—"],
       ],
     },
     next: ["Uplift modelling for campaign targeting", "Streaming feature updates", "Deploy the dashboard publicly"],
@@ -264,7 +264,7 @@ export const otherWork = [
     name: "AI Knowledge Base Assistant",
     category: "GenAI",
     desc: "Semantic search and cited Q&A over company documents. Uploads go to S3, an SNS-triggered Lambda chunks and embeds them, and answers come back with sources.",
-    tech: ["Spring Boot 3", "React", "AWS S3 · DynamoDB · Lambda", "OpenAI", "JWT"],
+    tech: ["Spring Boot 3", "React", "AWS S3 Â· DynamoDB Â· Lambda", "OpenAI", "JWT"],
     code: "https://github.com/supabhinav/AI-Knowledege-Base-Internal-Search-Assistant",
   },
   {
@@ -342,14 +342,14 @@ export const skills: { group: string; items: string[] }[] = [
 
 export const timeline = [
   {
-    when: "Aug 2025 – Present",
+    when: "Aug 2025 â€“ Present",
     title: "Teaching Assistant",
     org: "Dept. of CSE, NIT Silchar",
     desc: "Mentor 200+ undergraduates in Operating Systems, DBMS and OOP labs; assist with evaluations.",
     type: "work",
   },
   {
-    when: "Aug 2025 – Present",
+    when: "Aug 2025 â€“ Present",
     title: "M.Tech, Computer Science & Engineering",
     org: "National Institute of Technology Silchar",
     desc: "Research in multimodal fake news detection (TRIAGE, paper under review).",
@@ -363,7 +363,7 @@ export const timeline = [
     type: "award",
   },
   {
-    when: "Dec 2021 – May 2025",
+    when: "Dec 2021 â€“ May 2025",
     title: "B.Tech, Computer Science & Engineering",
     org: "Motihari College of Engineering",
     desc: "CGPA 8.38.",
@@ -375,10 +375,10 @@ export const certifications = [
   { name: "GATE 2025 Qualified", issuer: "CS & IT", url: "https://drive.google.com/file/d/1gbjgL8_AhI2htSNsDlNCMHIGyMOuPAfM/view?usp=sharing" },
   { name: "Introduction to Cybersecurity", issuer: "Cisco", url: "https://drive.google.com/file/d/1Q_yeFI0Zqc6YKyjeovUlVTdvKnrK5za9/view?usp=drivesdk" },
   { name: "Foundations of Cybersecurity", issuer: "Google", url: "https://drive.google.com/file/d/1WoDr9xSwUrxyf2IijJcff3yZBSS5wBxE/view?usp=drive_link" },
-  { name: "Joy of Computing Using Python", issuer: "NPTEL · IIT Madras", url: "https://drive.google.com/file/d/1O3trSjpui09UDhhB06G7WleqULh0kUFn/view?usp=drivesdk" },
-  { name: "Database Management System", issuer: "NPTEL · IIT Kharagpur", url: "https://drive.google.com/file/d/1NujVd7UIkYBEws_1H1HqGsfBee00JFXo/view?usp=drivesdk" },
+  { name: "Joy of Computing Using Python", issuer: "NPTEL Â· IIT Madras", url: "https://drive.google.com/file/d/1O3trSjpui09UDhhB06G7WleqULh0kUFn/view?usp=drivesdk" },
+  { name: "Database Management System", issuer: "NPTEL Â· IIT Kharagpur", url: "https://drive.google.com/file/d/1NujVd7UIkYBEws_1H1HqGsfBee00JFXo/view?usp=drivesdk" },
   { name: "Developer Superset", issuer: "Salesforce", url: "https://drive.google.com/file/d/1Mvx3FWZwhiLFYteFV_WdxhEeNBLapZ-s/view?usp=sharing" },
-  { name: "200+ DSA problems", issuer: "LeetCode · HackerRank · GfG", url: "https://leetcode.com/u/supabhinav/" },
+  { name: "200+ DSA problems", issuer: "LeetCode Â· HackerRank Â· GfG", url: "https://leetcode.com/u/supabhinav/" },
 ];
 
 export const nav = [
