@@ -12,7 +12,8 @@ const index = [
   { n: "01", name: projects[0].name, kind: "Recommender system", href: `/projects/${projects[0].slug}`, live: true },
   { n: "02", name: projects[1].name, kind: "RAG application", href: `/projects/${projects[1].slug}`, live: true },
   { n: "03", name: research.title, kind: "Research, under review", href: "/research/triage", live: false },
-  { n: "04", name: projects[2].name, kind: "Predictive analytics", href: `/projects/${projects[2].slug}`, live: false },
+  { n: "04", name: projects[2].name, kind: "Predictive analytics", href: `/projects/${projects[2].slug}`, live: true },
+  { n: "05", name: projects[3].name, kind: "AI agent + MCP", href: `/projects/${projects[3].slug}`, live: true },
 ];
 
 function Line({ children, delay, show }: { children: React.ReactNode; delay: number; show: boolean }) {

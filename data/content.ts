@@ -11,7 +11,7 @@ export const profile = {
   focus: [
     { n: "01", title: "Software engineering", short: "SDE", desc: "Backends in Java/Spring Boot, Flask and FastAPI, React front ends, C/C++ systems work, Docker and cloud deploys." },
     { n: "02", title: "Machine learning", short: "ML", desc: "Recommenders, classifiers and multimodal models, evaluated honestly on data they have never seen." },
-    { n: "03", title: "Generative AI", short: "GenAI", desc: "RAG pipelines, LLM assistants, embeddings and vector search, LoRA fine-tuning." },
+    { n: "03", title: "Generative AI", short: "GenAI", desc: "RAG pipelines, tool-using agents over MCP with guardrails and evals, embeddings and vector search, LoRA fine-tuning." },
   ],
   intro:
     "M.Tech CSE student at NIT Silchar building recommenders, retrieval-augmented assistants and multimodal models, from raw data to a deployed product, each one evaluated on data it has never seen.",
@@ -27,7 +27,7 @@ export const profile = {
   },
   about: [
     "I'm an ML engineer in training who likes the unglamorous half of machine learning as much as the models: clean data and evaluations that would survive a reviewer. I did my B.Tech in CSE at Motihari College of Engineering (CGPA 8.38), qualified GATE 2025, and I'm now doing my M.Tech at NIT Silchar.",
-    "My projects sit where ML meets real software. NewsSphere recommends news without trapping readers in a bubble. PrepDesk answers questions about your resume and cites the exact page. TRIAGE, my research, teaches fake-news detectors when to trust pattern models and when to ask an LLM fact-checker.",
+    "My projects sit where ML meets real software. NewsSphere recommends news without trapping readers in a bubble. PrepDesk answers questions about your resume and cites the exact page. PennyWise is a self-hosted money manager whose AI agent can only act through guarded MCP tools. TRIAGE, my research, teaches fake-news detectors when to trust pattern models and when to ask an LLM fact-checker.",
     "Every number on this site comes from a held-out day, a time-based split or a labelled evaluation set, and the code is public. When I'm not building, I'm a TA for 200+ undergraduates in OS, DBMS and OOP labs.",
   ],
   principles: [
@@ -208,7 +208,7 @@ export const projects: Project[] = [
     summary:
       "Turns two years of retail transactions into RFM segments, churn risk, 90-day CLV and recommended actions, with SHAP explanations, served by FastAPI and explored in Streamlit.",
     accent: "from-accent to-accent",
-    tech: ["XGBoost", "scikit-learn", "BG/NBD", "SHAP", "FastAPI", "Streamlit", "SQL"],
+    tech: ["XGBoost", "scikit-learn", "BG/NBD", "SHAP", "MLflow", "FastAPI", "Streamlit", "Postgres", "Docker"],
     metrics: [
       { label: "Churn AUC", value: "0.808" },
       { label: "CLV lift", value: "6×" },
@@ -218,7 +218,9 @@ export const projects: Project[] = [
       "Strict time-based splits: four validation periods choose the model, the final 90 days only report.",
       "Top 10% of customers by predicted CLV went on to spend ~6× the average.",
       "Campaign planner with budget, break-even win-back rate and a control group; what-if simulator rescoring customers live.",
+      "Product picks: 37.9% of customers who bought something new bought one of their 10 suggestions, against 29.7% for best sellers.",
     ],
+    live: "https://abhinavjha-customer-intelligence.streamlit.app",
     code: "https://github.com/supabhinav/Ecommerce-Customer-Analytics",
     image: "/projects/ec-dashboard.png",
     gallery: [{ src: "/projects/ec-dashboard.png", caption: "Executive dashboard: revenue, orders, countries and revenue at risk" }],
@@ -230,6 +232,8 @@ export const projects: Project[] = [
       "XGBoost for churn, validated on rolling time-based splits to avoid leakage.",
       "BG/NBD + Gamma-Gamma for CLV; SHAP for per-customer explanations.",
       "SQL reports answering nine business questions with data-quality checks; a feature store cut scoring latency.",
+      "Live orders through POST /v1/orders on a durable queue: with 3,000 orders and one of two workers killed partway, none were lost.",
+      "A Model Health page replays a year of drift and accuracy checks; training runs are tracked in MLflow; CI on GitHub Actions.",
     ],
     results: {
       headers: ["Task", "Metric", "Validation", "Final 90 days"],
@@ -237,9 +241,60 @@ export const projects: Project[] = [
         ["Churn", "ROC-AUC", "0.788", "0.808"],
         ["CLV", "Spearman", "0.505", "0.576"],
         ["CLV", "Top-decile lift", "6.00×", "5.98×"],
+        ["Product picks", "Hit rate vs best sellers", "–", "37.9% vs 29.7%"],
       ],
     },
-    next: ["Uplift modelling for campaign targeting", "Streaming feature updates", "Deploy the dashboard publicly"],
+    next: ["Uplift modelling for campaign targeting", "Streaming feature updates", "Calibrate churn probabilities"],
+  },
+  {
+    slug: "pennywise",
+    name: "PennyWise",
+    tagline: "A free, self-hosted money manager with a guarded AI agent",
+    summary:
+      "A family money manager: budgets, bills, goals, shared expenses, a paper-style notebook and bank statement import, stored in one SQLite file. An optional AI agent works through a 12-tool MCP server, behind guardrails, scored on a 22-prompt eval set.",
+    accent: "from-accent to-accent",
+    tech: ["Python", "Starlette", "SQLite", "React", "MCP", "Claude", "Ollama", "pytest"],
+    metrics: [
+      { label: "MCP tools", value: "12" },
+      { label: "Agent evals", value: "22" },
+      { label: "Local model", value: "21/22" },
+    ],
+    highlights: [
+      "Optional AI agent, on Claude or a free local Qwen3 model via Ollama, acts only through a per-user MCP server with 12 tools.",
+      "Guardrails block card numbers, ask before deleting or saving large amounts, and hide any ₹ figure that no tool returned; the local model passes 21 of 22 eval prompts.",
+      "Every query is scoped to the logged-in user, and tests try every API route without a login and as another user. Passwords, PINs and recovery codes are scrypt hashes.",
+    ],
+    live: "https://pennywise-10ht.onrender.com",
+    code: "https://github.com/supabhinav/pennywise",
+    image: "/projects/pw-dashboard.jpg",
+    gallery: [
+      { src: "/projects/pw-dashboard.jpg", caption: "Dashboard: balances, spending and upcoming bills (sample data)" },
+      { src: "/projects/pw-transactions.jpg", caption: "Transactions with search, filters and payment methods" },
+      { src: "/projects/pw-budgets.jpg", caption: "Budgets with carry-forward and 80/90/100% warnings" },
+      { src: "/projects/pw-reports.jpg", caption: "Reports by week, month or financial year; PDF, Excel, CSV" },
+      { src: "/projects/pw-insights.jpg", caption: "Insights: month-end forecast and unusual expenses" },
+      { src: "/projects/pw-notebook.jpg", caption: "Notebook: write \"Milk 60\" per line, save as transactions" },
+    ],
+    architecture: ["React pages", "Starlette API + login check", "Python modules", "SQLite file", "Rules assistant or Claude/Ollama agent", "Guardrails → per-user MCP server"],
+    problem:
+      "Families want to track shared money without a subscription, a cloud account or handing their records to someone else, and an AI assistant over financial data has to be safe before it is clever.",
+    approach: [
+      "Everything lives in one SQLite file on the computer that runs it; each person has their own login and sees only their own records.",
+      "Imports bank and UPI statements (PDF, Excel, CSV), pasted bank SMS and receipt photos (Tesseract OCR), and recognises rows saved before as duplicates.",
+      "Predictions are plain statistics on your own records, so each one can be explained; categories come from a small naive Bayes classifier that learns from corrections.",
+      "The free assistant follows rules; the optional agent runs on Claude or a local Ollama model and can act only through an MCP server with 12 tools, behind guardrails.",
+      "An eval harness scores the chosen model on 22 test prompts against temporary data; pytest covers auth, isolation between users and every API route.",
+    ],
+    results: {
+      headers: ["Check", "Result"],
+      rows: [
+        ["Agent eval prompts, local Qwen3-4B", "21 / 22"],
+        ["MCP tools exposed to the agent", "12"],
+        ["API routes tested without a login and cross-user", "All"],
+        ["Budget warnings", "80 · 90 · 100%"],
+      ],
+    },
+    next: ["Encrypt the data file at rest", "More bank statement layouts", "Multi-currency reports"],
   },
 ];
 
@@ -270,8 +325,8 @@ export const otherWork = [
   {
     name: "Device Monitor (C++ / TCP)",
     category: "Systems",
-    desc: "TCP telemetry server and simulated sensor clients in C++17 with Boost.Asio. Parses and validates messages, raises temperature and pressure alerts, and logs results.",
-    tech: ["C++17", "Boost.Asio", "Networking"],
+    desc: "TCP server and simulated sensors in C++17 with Boost.Asio, exchanging CRC16-checked binary packets from a portable C protocol layer. Rejects damaged packets, raises alerts, and is tested against split, slow and disconnecting clients on Linux and Windows CI.",
+    tech: ["C++17", "Boost.Asio", "CMake", "CRC16", "GitHub Actions"],
     code: "https://github.com/supabhinav/CPP-Device-Monitoring",
   },
   {
@@ -291,9 +346,10 @@ export const otherWork = [
   {
     name: "Hotel Booking Application",
     category: "Full-stack",
-    desc: "Room search by date, bookings by confirmation code, booking history and an admin dashboard, secured with Spring Security and JWT roles.",
+    desc: "Room search by date, booking and cancellation, and an admin dashboard with occupancy and revenue. Row locks prevent double bookings: of 6 simultaneous requests for one room, exactly 1 succeeds.",
     tech: ["Spring Boot 3", "React", "MySQL", "JWT"],
     code: "https://github.com/supabhinav/Hotel-Booking-Applications",
+    live: "https://luminous-haven.vercel.app",
   },
   {
     name: "Hindi Geopolitics Chatbot",
@@ -326,18 +382,18 @@ export const workflow = [
   {
     step: "04", title: "Ship", kicker: "If nobody can use it, it doesn't count",
     body: "FastAPI or Flask services, auth, background jobs, monitoring, CI with tests, and a live URL on Vercel, Render or Hugging Face Spaces.",
-    example: "NewsSphere and PrepDesk are live with CI on every push.",
-    stat: "2 live apps",
+    example: "NewsSphere, PrepDesk, PennyWise and Customer Analytics are all live, with CI on every push.",
+    stat: "4 live apps",
   },
 ];
 
 export const skills: { group: string; items: string[] }[] = [
   { group: "Languages", items: ["Python", "C++", "Java", "C", "SQL", "JavaScript", "TypeScript"] },
   { group: "Machine Learning", items: ["PyTorch", "scikit-learn", "XGBoost", "Deep Learning", "NLP", "Recommender Systems", "Statistics", "SHAP"] },
-  { group: "GenAI / LLMs", items: ["Transformers", "LangChain", "RAG", "LoRA", "Embeddings", "FAISS", "pgvector", "Hugging Face"] },
-  { group: "Backend & Data", items: ["FastAPI", "Flask", "Spring Boot", "REST APIs", "PostgreSQL", "MySQL", "Pandas", "NumPy"] },
+  { group: "GenAI / LLMs", items: ["Transformers", "LangChain", "RAG", "LoRA", "Embeddings", "FAISS", "pgvector", "Hugging Face", "AI Agents", "MCP", "LLM Evals", "Ollama"] },
+  { group: "Backend & Data", items: ["FastAPI", "Flask", "Starlette", "Spring Boot", "REST APIs", "PostgreSQL", "MySQL", "SQLite", "Pandas", "NumPy", "MLflow"] },
   { group: "Frontend", items: ["React", "Tailwind CSS", "Streamlit", "Vite"] },
-  { group: "Tools & Core CS", items: ["Docker", "Git", "GitHub Actions", "pytest", "DSA", "System Design", "OS", "DBMS", "Networks"] },
+  { group: "Tools & Core CS", items: ["Docker", "Git", "GitHub Actions", "pytest", "CMake", "Boost.Asio", "DSA", "System Design", "OS", "DBMS", "Networks"] },
 ];
 
 export const timeline = [

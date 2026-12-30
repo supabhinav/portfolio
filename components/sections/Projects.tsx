@@ -122,8 +122,8 @@ export function Projects() {
     <section id="projects" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-32 md:px-6">
       <SectionHeading
         eyebrow="04 · Selected work"
-        title={<>Three projects I&apos;d happily <span className="text-gradient">walk you through.</span></>}
-        sub="Each one is tested on data the model never saw, and two are live. Open any of them for the full write-up."
+        title={<>Four projects I&apos;d happily <span className="text-gradient">walk you through.</span></>}
+        sub="Each one is measured on data or prompts it never saw, and all four are live. Open any of them for the full write-up."
       />
       <div ref={ref} className="relative space-y-[12vh] pb-[6vh]">
         {projects.map((p, i) => <Card key={p.slug} p={p} i={i} total={projects.length} progress={scrollYProgress} />)}
